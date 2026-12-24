@@ -1,11 +1,13 @@
 import express from "express";
+import { errorHandler } from "./middleware/errorHandler.js";
+import { notFound } from "./middleware/notFound.js";
+import { apiRouter } from "./routes/index.js";
 
 const app = express();
 
 app.use(express.json());
-
-app.get("/api/v1/health", (_request, response) => {
-  response.status(200).json({ status: "ok" });
-});
+app.use("/api/v1", apiRouter);
+app.use(notFound);
+app.use(errorHandler);
 
 export default app;

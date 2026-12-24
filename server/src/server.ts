@@ -1,7 +1,17 @@
 import app from "./app.js";
+import { connectDatabase } from "./config/database.js";
+import { loadEnvironment } from "./config/env.js";
 
-const port = Number(process.env.PORT ?? 4000);
+const environment = loadEnvironment();
 
-app.listen(port, () => {
-  console.log(`DevTrack API listening on port ${port}`);
+async function startServer(): Promise<void> {
+  await connectDatabase(environment.MONGODB_URI);
+  app.listen(environment.PORT, () => {
+    console.log(`DevTrack API listening on port ${environment.PORT}`);
+  });
+}
+
+void startServer().catch((error: unknown) => {
+  console.error("Failed to start DevTrack API", error);
+  process.exitCode = 1;
 });
