@@ -24,3 +24,8 @@ Thumbs.db
 
 # Coverage
 coverage/
+
+# TypeScript build metadata
+*.tsbuildinfo
+# Code0 local task metadata
+.code0/
