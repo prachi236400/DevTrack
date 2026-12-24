@@ -1,5 +1,7 @@
 module.exports = {
   testEnvironment: "node",
+  setupFiles: ["<rootDir>/tests/setup.ts"],
+  testTimeout: 30000,
   testMatch: ["<rootDir>/tests/**/*.test.ts"],
   transform: {
     "^.+\\.tsx?$": [

@@ -17,6 +17,11 @@ const userSchema = new Schema(
       minlength: 1,
       maxlength: 80,
     },
+    passwordHash: {
+      type: String,
+      required: true,
+      select: false,
+    },
   },
   { timestamps: true },
 );

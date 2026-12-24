@@ -1,13 +1,11 @@
 import app from "./app.js";
 import { connectDatabase } from "./config/database.js";
-import { loadEnvironment } from "./config/env.js";
-
-const environment = loadEnvironment();
+import { env } from "./config/env.js";
 
 async function startServer(): Promise<void> {
-  await connectDatabase(environment.MONGODB_URI);
-  app.listen(environment.PORT, () => {
-    console.log(`DevTrack API listening on port ${environment.PORT}`);
+  await connectDatabase(env.MONGODB_URI);
+  app.listen(env.PORT, () => {
+    console.log(`DevTrack API listening on port ${env.PORT}`);
   });
 }
 
