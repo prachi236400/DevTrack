@@ -52,8 +52,9 @@ const issueSchema = new Schema(
 );
 
 issueSchema.index({ workspace: 1, status: 1, createdAt: -1 });
-issueSchema.index({ project: 1, status: 1 });
-issueSchema.index({ assignee: 1, status: 1 });
+issueSchema.index({ workspace: 1, priority: 1, createdAt: -1 });
+issueSchema.index({ workspace: 1, project: 1, status: 1 });
+issueSchema.index({ workspace: 1, assignee: 1, status: 1 });
 
 export type Issue = InferSchemaType<typeof issueSchema>;
 export const IssueModel = model("Issue", issueSchema);

@@ -42,6 +42,8 @@ button:disabled {
 .projects-page,
 .project-form,
 .project-detail,
+.issues-page,
+.issue-form,
 .empty-state {
   margin-top: 2rem;
   border: 1px solid #e5e7eb;
@@ -80,9 +82,22 @@ button:disabled {
   font-weight: 600;
 }
 
+.issue-form label,
+.issue-filters label {
+  display: grid;
+  gap: 0.4rem;
+  color: #374151;
+  font-weight: 600;
+}
+
 .workspace-select select,
 .project-form input,
-.project-form textarea {
+.project-form textarea,
+.issue-form input,
+.issue-form select,
+.issue-form textarea,
+.issue-filters input,
+.issue-filters select {
   min-width: 14rem;
   border: 1px solid #9ca3af;
   border-radius: 0.4rem;
@@ -94,6 +109,55 @@ button:disabled {
 .project-form {
   display: grid;
   gap: 1rem;
+}
+
+.issue-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.issue-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+}
+
+.issue-filters label {
+  min-width: 9rem;
+}
+
+.issue-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.issue-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.6rem;
+  padding: 1rem;
+  background: #fff;
+}
+
+.issue-card h3,
+.issue-card p {
+  margin: 0 0 0.4rem;
+}
+
+.issue-card small {
+  color: #6b7280;
+}
+
+.issue-actions {
+  display: flex;
+  gap: 0.5rem;
 }
 
 .form-actions {
