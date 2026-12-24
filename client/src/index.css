@@ -44,6 +44,7 @@ button:disabled {
 .project-detail,
 .issues-page,
 .issue-form,
+.dashboard-page,
 .empty-state {
   margin-top: 2rem;
   border: 1px solid #e5e7eb;
@@ -158,6 +159,53 @@ button:disabled {
 .issue-actions {
   display: flex;
   gap: 0.5rem;
+}
+
+.dashboard-statistics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.dashboard-statistics > section,
+.dashboard-stat {
+  margin: 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.6rem;
+  padding: 1rem;
+  background: #fff;
+}
+
+.dashboard-stat h3,
+.dashboard-statistics > section h3 {
+  margin: 0;
+  color: #4b5563;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.dashboard-stat p {
+  margin: 0.75rem 0 0;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.dashboard-statistics dl {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 0;
+}
+
+.dashboard-statistics dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.dashboard-statistics dd {
+  margin: 0;
+  font-weight: 700;
 }
 
 .form-actions {

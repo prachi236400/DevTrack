@@ -24,6 +24,9 @@ The Vite development server proxies `/api` requests to the Express API on port 4
 - `npm run build` builds the shared package, compiles the API, and builds the client.
 
 The API health endpoint is `GET /api/v1/health`. The client is served by Vite at `http://localhost:5173`.
+Interactive API documentation is available at `GET /api/docs`, with the machine-readable OpenAPI 3.0.3 document at `GET /api/docs/openapi.json`. Swagger UI loads its pinned presentation assets from unpkg; the OpenAPI JSON endpoint is served locally by the API.
+
+Workspace dashboard statistics are available to authenticated workspace members at `GET /api/v1/workspaces/:workspaceId/dashboard`. Counts include every issue status and priority, including categories with zero issues.
 
 ## Structure
 
