@@ -17,3 +17,161 @@ main {
   margin: 0 auto;
   padding: 3rem 1.5rem;
 }
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: 1px solid #1d4ed8;
+  border-radius: 0.4rem;
+  padding: 0.6rem 0.9rem;
+  color: #fff;
+  background: #1d4ed8;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.projects-page,
+.project-form,
+.project-detail,
+.empty-state {
+  margin-top: 2rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  background: #fff;
+}
+
+.projects-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.projects-header h2,
+.project-form h2,
+.project-detail h2 {
+  margin: 0;
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  color: #6b7280;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.workspace-select,
+.project-form label {
+  display: grid;
+  gap: 0.4rem;
+  color: #374151;
+  font-weight: 600;
+}
+
+.workspace-select select,
+.project-form input,
+.project-form textarea {
+  min-width: 14rem;
+  border: 1px solid #9ca3af;
+  border-radius: 0.4rem;
+  padding: 0.65rem;
+  color: #111827;
+  background: #fff;
+}
+
+.project-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.form-actions button[type="button"],
+.text-button {
+  border-color: #d1d5db;
+  color: #1f2937;
+  background: #fff;
+}
+
+.project-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-card {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-color: #e5e7eb;
+  color: #111827;
+  background: #fff;
+  text-align: left;
+}
+
+.project-card span:first-child {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.project-card small,
+.project-status {
+  color: #6b7280;
+}
+
+.project-detail > p:not(.eyebrow) {
+  margin: 1rem 0 1.5rem;
+  color: #4b5563;
+  white-space: pre-wrap;
+}
+
+.danger-button {
+  border-color: #b91c1c;
+  background: #b91c1c;
+}
+
+.confirm-delete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.state-message,
+.success-message {
+  margin: 1rem 0;
+  border-radius: 0.5rem;
+  padding: 0.85rem 1rem;
+  background: #eff6ff;
+}
+
+.error-message {
+  color: #991b1b;
+  background: #fef2f2;
+}
+
+.success-message {
+  color: #166534;
+  background: #f0fdf4;
+}

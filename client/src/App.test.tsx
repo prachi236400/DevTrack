@@ -1,8 +1,17 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import * as projectsApi from "./features/projects/projectsApi";
 import App from "./App";
 
 describe("App", () => {
+  beforeEach(() => {
+    vi.spyOn(projectsApi, "listWorkspaces").mockResolvedValue([]);
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it("renders the DevTrack heading", () => {
     render(<App />);
 
