@@ -70,6 +70,10 @@ interface OpenApiDocument {
 }
 
 const ref = (name: string): OpenApiSchema => ({ $ref: `#/components/schemas/${name}` });
+const requestBody = (schemaName: string) => ({
+  required: true,
+  content: { "application/json": { schema: ref(schemaName) } },
+});
 const json = (schema: OpenApiSchema): OpenApiResponse => ({
   description: "Successful response",
   content: { "application/json": { schema } },
@@ -186,10 +190,7 @@ export const openApiDocument: OpenApiDocument = {
         tags: ["Authentication"],
         summary: "Register an account",
         operationId: "register",
-        requestBody: {
-          required: true,
-          content: { "application/json": { schema: ref("RegisterRequest") } },
-        },
+        requestBody: requestBody("RegisterRequest"),
         responses: {
           "201": { ...json(ref("AuthResponse")), headers: cookieIssued },
           "400": error("Invalid request body"),
@@ -204,10 +205,7 @@ export const openApiDocument: OpenApiDocument = {
         summary: "Log in",
         operationId: "login",
         description: "Invalid email and password combinations return the same generic error.",
-        requestBody: {
-          required: true,
-          content: { "application/json": { schema: ref("LoginRequest") } },
-        },
+        requestBody: requestBody("LoginRequest"),
         responses: {
           "200": { ...json(ref("AuthResponse")), headers: cookieIssued },
           "400": error("Invalid request body"),
@@ -258,10 +256,7 @@ export const openApiDocument: OpenApiDocument = {
         summary: "Create a workspace",
         operationId: "createWorkspace",
         security: cookieSecurity,
-        requestBody: {
-          required: true,
-          content: { "application/json": { schema: ref("CreateWorkspaceRequest") } },
-        },
+        requestBody: requestBody("CreateWorkspaceRequest"),
         responses: {
           "201": json(ref("WorkspaceResponse")),
           "400": error("Invalid request body"),
@@ -295,10 +290,7 @@ export const openApiDocument: OpenApiDocument = {
         parameters: [authParameter],
         description:
           "Owners and admins may add members. Only owners may grant the admin role. Users must already be registered, and callers cannot change their own role.",
-        requestBody: {
-          required: true,
-          content: { "application/json": { schema: ref("AddWorkspaceMemberRequest") } },
-        },
+        requestBody: requestBody("AddWorkspaceMemberRequest"),
         responses: {
           "201": json(ref("WorkspaceMemberResponse")),
           "400": error("Invalid request body"),
@@ -338,10 +330,7 @@ export const openApiDocument: OpenApiDocument = {
         security: cookieSecurity,
         parameters: [authParameter],
         description: "Restricted to workspace owners and admins.",
-        requestBody: {
-          required: true,
-          content: { "application/json": { schema: ref("CreateProjectRequest") } },
-        },
+        requestBody: requestBody("CreateProjectRequest"),
         responses: {
           "201": json(ref("ProjectResponse")),
           "400": error("Invalid workspace ID or request body"),
@@ -375,10 +364,7 @@ export const openApiDocument: OpenApiDocument = {
         security: cookieSecurity,
         parameters: [authParameter, projectParameter],
         description: "Restricted to workspace owners and admins.",
-        requestBody: {
-          required: true,
-          content: { "application/json": { schema: ref("UpdateProjectRequest") } },
-        },
+        requestBody: requestBody("UpdateProjectRequest"),
         responses: {
           "200": json(ref("ProjectResponse")),
           "400": error("Invalid project or workspace ID, or request body"),
@@ -430,10 +416,7 @@ export const openApiDocument: OpenApiDocument = {
         parameters: [authParameter],
         description:
           "Any workspace member may create an issue. Reporter and workspace are derived by the server; the referenced project and optional assignee must belong to the workspace.",
-        requestBody: {
-          required: true,
-          content: { "application/json": { schema: ref("CreateIssueRequest") } },
-        },
+        requestBody: requestBody("CreateIssueRequest"),
         responses: {
           "201": json(ref("IssueResponse")),
           "400": error("Invalid request, or assignee is not an active workspace member"),
@@ -466,10 +449,7 @@ export const openApiDocument: OpenApiDocument = {
         parameters: [authParameter, issueParameter],
         description:
           "Workspace members may update ordinary issue fields. Only owners/admins or the issue reporter may change assignment. Ownership and workspace references cannot be changed.",
-        requestBody: {
-          required: true,
-          content: { "application/json": { schema: ref("UpdateIssueRequest") } },
-        },
+        requestBody: requestBody("UpdateIssueRequest"),
         responses: {
           "200": json(ref("IssueResponse")),
           "400": error("Invalid issue ID or request body"),
